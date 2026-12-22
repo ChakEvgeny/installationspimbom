@@ -137,14 +137,14 @@ const pt: Dictionary = {
       },
       {
         "kind": "water",
-        "title": "Sanita entupida, a água sobe",
-        "example": "depois da descarga, a água subiu até à borda e não desce.",
+        "title": "Entupimento: a água não escoa ou sobe",
+        "example": "a água fica parada no lava-loiça, banheira ou duche, ou subiu até à borda da sanita depois da descarga.",
         "steps": [
-          "Não dê segunda descarga.",
-          "Feche a torneira que alimenta o autoclismo, de lado ou em baixo junto à parede.",
-          "Experimente o desentupidor de borracha. Não deite água a ferver: a louça pode rachar. Nunca misture produtos de limpeza diferentes."
+          "Não deite mais água: não dê segunda descarga, não abra a torneira nem ligue a máquina de lavar roupa ou loiça.",
+          "Na sanita, feche a torneira que alimenta o autoclismo, de lado ou em baixo junto à parede.",
+          "Experimente o desentupidor de borracha. No lava-loiça pode desmontar e lavar o sifão, com um balde por baixo. Não deite água a ferver na sanita: a louça pode rachar. Nunca misture produtos de limpeza diferentes."
         ],
-        "call": "Se o desentupidor não resolver, ou se a água subir também no duche e no lavatório: o entupimento está na coluna do prédio."
+        "call": "Se o desentupidor não resolver, o entupimento voltar ou a água subir em vários sítios ao mesmo tempo (duche, lavatório, sanita): o entupimento está no tubo comum ou na coluna do prédio."
       },
       {
         "kind": "water",

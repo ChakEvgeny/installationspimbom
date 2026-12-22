@@ -135,14 +135,14 @@ const en = {
       },
       {
         "kind": "water",
-        "title": "Toilet blocked, water rising",
-        "example": "after flushing, the water rose to the rim and is not going down.",
+        "title": "Blocked drain: water won't go down or is rising",
+        "example": "water is standing in the sink, bath or shower, or rose to the toilet rim after flushing.",
         "steps": [
-          "Do not flush a second time.",
-          "Close the valve feeding the cistern, at the side or low on the wall.",
-          "Try a plunger. Do not pour boiling water in, the ceramic can crack. Never mix different cleaning products."
+          "Stop adding water: don't flush again, don't run the tap, washing machine or dishwasher.",
+          "For a toilet, close the valve feeding the cistern, at the side or low on the wall.",
+          "Try a plunger. Under a sink you can take off and rinse the trap, with a bowl underneath. Do not pour boiling water into a toilet, the ceramic can crack. Never mix different cleaning products."
         ],
-        "call": "If the plunger did not help, or water also rises in the shower and basin: the blockage is in the shared stack."
+        "call": "If the plunger did not help, the blockage keeps coming back, or water rises in several places at once (shower, sink, toilet): the blockage is in the shared pipe or stack."
       },
       {
         "kind": "water",
