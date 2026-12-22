@@ -141,10 +141,12 @@ export async function tgCall(method: string, body: Record<string, unknown>) {
 // The webhook must also receive button presses (callback_query). Fixes the subscription once if needed.
 export async function ensureWebhookUpdates() {
   const info = await tgCall("getWebhookInfo", {});
-  const url = info?.result?.url as string | undefined;
+  const site = (process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/\/$/, "");
+  // First run: no webhook yet, so point it at this site.
+  const url = (info?.result?.url as string | undefined) || (site.startsWith("https://") ? `${site}/api/telegram` : "");
   const allowed = (info?.result?.allowed_updates as string[] | undefined) ?? [];
   if (!url || !process.env.TELEGRAM_WEBHOOK_SECRET) return false;
-  if (allowed.length === 0 || allowed.includes("callback_query")) return true; // empty = all default types
+  if (info?.result?.url && (allowed.length === 0 || allowed.includes("callback_query"))) return true; // empty = all default types
   const r = await tgCall("setWebhook", { url, secret_token: process.env.TELEGRAM_WEBHOOK_SECRET, allowed_updates: ["message", "callback_query"] });
   return Boolean(r?.ok);
 }
