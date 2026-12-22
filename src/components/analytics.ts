@@ -9,7 +9,7 @@ const gtag: Gtag = (...args) => {
 
 type Fbq = ((...args: unknown[]) => void) & { callMethod?: unknown; queue?: unknown[]; loaded?: boolean; version?: string; push?: unknown };
 
-const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "";
+const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "4809530312608885";
 
 function fbq(...args: unknown[]) {
   const w = window as unknown as { fbq?: Fbq };
@@ -43,7 +43,7 @@ export function trackLead(source: "form" | "chat") {
   fbq("track", "Lead", { content_name: source });
   gtag("event", "generate_lead", { lead_source: source });
   // "Submit lead form" conversion in Google Ads, e.g. "AW-123456789/AbCdEf". Set it once the ads account exists.
-  const sendTo = process.env.NEXT_PUBLIC_GADS_LEAD_SEND_TO;
+  const sendTo = process.env.NEXT_PUBLIC_GADS_LEAD_SEND_TO ?? "AW-18634739367/D7gnCNTkpswdEKed3rVF";
   if (sendTo) gtag("event", "conversion", { send_to: sendTo, value: 1.0, currency: "EUR" });
 }
 

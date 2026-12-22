@@ -9,7 +9,7 @@ import Script from "next/script";
 import "../globals.css";
 
 // Google tag (GTM-… or AW-…). Empty until the ads account for this site exists.
-const GOOGLE_TAG_ID = process.env.NEXT_PUBLIC_GOOGLE_TAG_ID ?? "";
+const GOOGLE_TAG_ID = process.env.NEXT_PUBLIC_GOOGLE_TAG_ID ?? "GTM-TKJMZNRD";
 
 export const generateStaticParams = () => locales.map((lang) => ({ lang }));
 
