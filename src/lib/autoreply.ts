@@ -8,15 +8,14 @@ import { healthReport, runHealth } from "./health";
 import { isEmail, mailReady, mailTeamReply } from "./mail";
 import { chatTopicTitle, notifyInTopic } from "./topics";
 
-// When the bot answers visitors by itself:
-//   night (21:00–08:00 Lisbon) — about a minute after their message;
-//   day — if nobody from the team answered within 10 minutes.
+// The bot answers visitors by itself, day and night, about 30 seconds after their message,
+// so a visitor who is still on the site gets an answer while they wait.
 // A human reply in the chat mutes the bot in that chat for 24 hours.
 const NIGHT_FROM = 21;
 const NIGHT_TO = 8;
-const DAY_WAIT_MIN = 10;
+const DAY_WAIT_MIN = 1;
 const NIGHT_WAIT_MIN = 1;
-const MAX_BOT_REPLIES_PER_DAY = 8;
+const MAX_BOT_REPLIES_PER_DAY = 20;
 
 export function lisbonHour(d = new Date()) {
   return Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hour12: false, timeZone: "Europe/Lisbon" }).format(d));
@@ -161,12 +160,12 @@ async function maybeAlert(t: ThreadRow, v: Verdict) {
 }
 
 // Called right after every new visitor message (chat or e-mail).
-// Night: answers now. Day: only checks whether the team must be called; the answer waits for the tick.
+// Answers now, day and night (botReply also calls the team when needed).
 export async function onVisitorMessage(threadId: string) {
   if (!aiReady()) return;
   const t = await loadThread(threadId);
   if (!t) return;
-  if (isNight() && !muted(t)) {
+  if (!muted(t)) {
     await new Promise((r) => setTimeout(r, NIGHT_WAIT_MIN * 30_000));
     await botReply(threadId);
     return;
