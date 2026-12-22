@@ -2,9 +2,10 @@
 <script>
 // Opened from the ads tool: hands the ad image to the window that opened it.
 const f = new URLSearchParams(location.search).get("f") || "";
-if (/^fb-(ru|en)\.(png|jpg)$/.test(f) && window.opener)
+const target = window.opener || (window.parent !== window ? window.parent : null);
+if (/^fb-(ru|en)\.(png|jpg)$/.test(f) && target)
   fetch("/ads/" + f).then((r) => r.arrayBuffer()).then((buf) => {
-    window.opener.postMessage({ adfile: f, buf }, "*");
+    target.postMessage({ adfile: f, buf }, "*");
     document.body.textContent = "sent";
     setTimeout(() => window.close(), 500);
   });
