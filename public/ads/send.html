@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>ad image</title>
+<script>
+// Opened from the ads tool: hands the ad image to the window that opened it.
+const f = new URLSearchParams(location.search).get("f") || "";
+if (/^fb-(ru|en)\.(png|jpg)$/.test(f) && window.opener)
+  fetch("/ads/" + f).then((r) => r.arrayBuffer()).then((buf) => {
+    window.opener.postMessage({ adfile: f, buf }, "*");
+    document.body.textContent = "sent";
+    setTimeout(() => window.close(), 500);
+  });
+</script>
