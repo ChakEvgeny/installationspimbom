@@ -157,7 +157,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </section>
 
         {/* Operators */}
-        <section className="mx-auto max-w-6xl px-4 pb-16">
+        <section id="partners" className="mx-auto max-w-6xl scroll-mt-24 px-4 pb-16">
           <div className="flex flex-col items-start justify-between gap-4 rounded-3xl bg-amber p-8 sm:flex-row sm:items-center">
             <div>
               <h2 className="text-2xl font-extrabold">{t.operators.title}</h2>

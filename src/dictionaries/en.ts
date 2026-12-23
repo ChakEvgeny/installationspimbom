@@ -247,6 +247,9 @@ const en = {
     }
   },
   "form": {
+    "proHint": "Are you a plumber or electrician looking for work? ",
+    "proLink": "Apply as a partner here →",
+    "proSuccess": "Thanks! It looks like you are a tradesperson. To get jobs from us, please fill in the partner form below.",
     "title": "Get a quote",
     "subtitle": "During the day we reply within an hour. A photo of the problem helps us price it right.",
     "trade": "What do you need? You can tick more than one",

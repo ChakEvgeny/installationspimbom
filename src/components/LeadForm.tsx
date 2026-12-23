@@ -10,6 +10,10 @@ import { trackLead } from "./analytics";
 
 const MAX_PHOTOS = 5;
 
+// Tradespeople sometimes fill in the order form to ask for work. Such requests are not counted as ad conversions.
+const JOB_SEEKER =
+  /\b(i am|i'm|im)\s+(an?\s+)?(electr|plumb|handyman|technician)|\b\d+\s*(years?\s+)?(of\s+)?experience|years? of experience|experience as (an?\s+)?(electr|plumb)|looking for (a\s+)?(job|work)|\b(cv|resume|curriculum)\b|\btrc\b|work permit|procuro (trabalho|emprego)|sou (eletricista|canalizador)|anos de experi[eê]ncia|ищу работу|резюме|опыт работы|я (электрик|сантехник)|лет опыта/i;
+
 // Shrinks a photo to at most 1600 px and JPEG ~0.8 so uploads stay small on mobile data and under Vercel's limit.
 async function compress(file: File): Promise<Blob> {
   try {
@@ -35,7 +39,7 @@ type Props = {
 };
 
 export default function LeadForm({ t, services, regionNames, lang }: Props) {
-  const [status, setStatus] = useState<"idle" | "sending" | "done" | "error" | "invalid" | "noTrade">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "done" | "pro" | "error" | "invalid" | "noTrade">("idle");
   const [photos, setPhotos] = useState<File[]>([]);
   const [picked, setPicked] = useState<Trade[]>([]);
   const [method, setMethod] = useState<keyof Props["t"]["contactFields"]>("whatsapp");
@@ -55,6 +59,7 @@ export default function LeadForm({ t, services, regionNames, lang }: Props) {
     }
     setStatus("sending");
     const data = new FormData(formEl);
+    const isPro = JOB_SEEKER.test(String(data.get("details") ?? ""));
     data.delete("photos");
     for (const f of photos.slice(0, MAX_PHOTOS)) data.append("photos", await compress(f), "photo.jpg");
     const src = getSource();
@@ -64,15 +69,23 @@ export default function LeadForm({ t, services, regionNames, lang }: Props) {
     try {
       const res = await fetch("/api/lead", { method: "POST", body: data });
       if (!res.ok) throw new Error();
-      setStatus("done");
+      setStatus(isPro ? "pro" : "done");
       formEl.reset();
       setPhotos([]);
       setPicked([]);
-      trackLead("form");
+      if (!isPro) trackLead("form");
     } catch {
       setStatus("error");
     }
   }
+
+  if (status === "pro")
+    return (
+      <div className="rounded-3xl border border-line bg-white p-8 text-center text-lg font-semibold">
+        {t.proSuccess}{" "}
+        <a href="#partners" className="underline">{t.proLink}</a>
+      </div>
+    );
 
   if (status === "done")
     return (
@@ -86,6 +99,10 @@ export default function LeadForm({ t, services, regionNames, lang }: Props) {
     <form onSubmit={submit} noValidate className="grid gap-4 rounded-3xl border border-line bg-white p-5 sm:grid-cols-2 sm:p-8">
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
       <ShownAt />
+      <p className="text-sm text-muted sm:col-span-2">
+        {t.proHint}
+        <a href="#partners" className="font-semibold text-ink underline">{t.proLink}</a>
+      </p>
 
       <fieldset className="sm:col-span-2">
         <legend className={label}>{t.trade} *</legend>

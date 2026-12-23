@@ -249,6 +249,9 @@ const pt: Dictionary = {
     }
   },
   "form": {
+    "proHint": "É canalizador ou eletricista e procura trabalho? ",
+    "proLink": "Candidate-se como parceiro aqui →",
+    "proSuccess": "Obrigado! Parece que é profissional. Para receber trabalhos nossos, preencha o formulário de parceiro abaixo.",
     "title": "Pedir orçamento",
     "subtitle": "Durante o dia respondemos em menos de uma hora. Uma foto do problema ajuda a dar o preço certo.",
     "trade": "O que precisa? Pode assinalar mais do que um",
