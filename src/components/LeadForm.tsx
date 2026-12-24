@@ -6,13 +6,10 @@ import ShownAt from "./ShownAt";
 import type { Dictionary } from "@/dictionaries";
 import { electricsJobs, plumbingJobs, regions, trades, type Trade } from "@/config/site";
 import { getSource } from "./tracking";
-import { trackLead } from "./analytics";
+import { trackLead, isJobSeeker } from "./analytics";
 
 const MAX_PHOTOS = 5;
 
-// Tradespeople sometimes fill in the order form to ask for work. Such requests are not counted as ad conversions.
-const JOB_SEEKER =
-  /\b(i am|i'm|im)\s+(an?\s+)?(electr|plumb|handyman|technician)|\b\d+\s*(years?\s+)?(of\s+)?experience|years? of experience|experience as (an?\s+)?(electr|plumb)|looking for (a\s+)?(job|work)|\b(cv|resume|curriculum)\b|\btrc\b|work permit|procuro (trabalho|emprego)|sou (eletricista|canalizador)|anos de experi[eê]ncia|ищу работу|резюме|опыт работы|я (электрик|сантехник)|лет опыта/i;
 
 // Shrinks a photo to at most 1600 px and JPEG ~0.8 so uploads stay small on mobile data and under Vercel's limit.
 async function compress(file: File): Promise<Blob> {
@@ -59,7 +56,7 @@ export default function LeadForm({ t, services, regionNames, lang }: Props) {
     }
     setStatus("sending");
     const data = new FormData(formEl);
-    const isPro = JOB_SEEKER.test(String(data.get("details") ?? ""));
+    const isPro = isJobSeeker(String(data.get("details") ?? ""));
     data.delete("photos");
     for (const f of photos.slice(0, MAX_PHOTOS)) data.append("photos", await compress(f), "photo.jpg");
     const src = getSource();

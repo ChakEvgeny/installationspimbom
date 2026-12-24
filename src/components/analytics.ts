@@ -53,3 +53,10 @@ export function setConsent(granted: boolean) {
   if (granted) loadMetaPixel();
   else fbq("consent", "revoke");
 }
+
+// Tradespeople sometimes use the order form or the chat to ask for work. Such messages are not counted as ad conversions.
+const JOB_SEEKER =
+  /\b(i am|i'm|im)\s+(an?\s+)?(electr|plumb|handyman|technician)|\b\d+\s*(years?\s+)?(of\s+)?experience|years? of experience|experience as (an?\s+)?(electr|plumb)|(looking for|need|want|search(ing)? for)\s+(a\s+)?(job|work)|\b(cv|resume|curriculum)\b|\btrc\b|work permit|procuro (trabalho|emprego)|sou (eletricista|canalizador)|anos de experi[eê]ncia|ищу работу|резюме|опыт работы|я (электрик|сантехник)|лет опыта/i;
+export function isJobSeeker(text: string) {
+  return JOB_SEEKER.test(text);
+}

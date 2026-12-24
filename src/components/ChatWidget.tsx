@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Dictionary } from "@/dictionaries";
 import { OPEN_CHAT } from "./chat-events";
 import { getSource, sourceLabel } from "./tracking";
-import { trackLead } from "./analytics";
+import { trackLead, isJobSeeker } from "./analytics";
 
 type Msg = { id: number; author: "user" | "team"; body: string; created_at: string };
 const SEEN_KEY = "md_chat_seen";
@@ -113,7 +113,7 @@ export default function ChatWidget({ t, lang }: { t: Dictionary["chat"]; lang: s
       });
       const data = await res.json();
       if (!res.ok) throw new Error(res.status === 429 ? "rate" : "fail");
-      if (!messages.some((m) => m.author === "user")) trackLead("chat");
+      if (!messages.some((m) => m.author === "user") && !isJobSeeker(body)) trackLead("chat");
       showMessages(data.messages ?? []);
       setText("");
     } catch (err) {
